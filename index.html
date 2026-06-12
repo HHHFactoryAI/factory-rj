@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Raymond James and Factory.ai</title>
+<meta name="description" content="Raymond James and Factory.ai — agentic software engineering for regulated finance. AI strategy, executive voices, model router, and air-gapped security." />
+<style>
+  :root{
+    --bg:#070b14; --panel:#0e1422; --panel2:#121a2b;
+    --ink:#eaf0fb; --muted:#98a6c0; --line:rgba(255,255,255,.09);
+    --accent:#6ea8fe; --accent2:#22c7b8; --gold:#cda863;
+    --radius:16px; --maxw:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+  .eyebrow{font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); font-weight:700}
+  h1,h2,h3{line-height:1.12; margin:0}
+  .muted{color:var(--muted)}
+  section{padding:84px 0; border-top:1px solid var(--line)}
+
+  /* NEXT MEETING banner */
+  .banner{
+    position:sticky; top:0; z-index:50;
+    background:linear-gradient(90deg,#0b1426,#10243a);
+    border-bottom:1px solid var(--line);
+    backdrop-filter:saturate(140%) blur(6px);
+  }
+  .banner .wrap{display:flex; align-items:center; gap:14px; padding-top:11px; padding-bottom:11px; flex-wrap:wrap}
+  .pill{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#06210f; background:var(--accent2); padding:5px 10px; border-radius:999px; white-space:nowrap}
+  .banner .txt{font-size:14.5px; color:#dfe9ff}
+  .banner .txt b{color:#fff}
+
+  /* Hero */
+  .hero{padding:96px 0 72px; position:relative; overflow:hidden}
+  .hero:after{content:""; position:absolute; inset:0;
+    background:radial-gradient(900px 380px at 78% -8%, rgba(110,168,254,.16), transparent 60%),
+               radial-gradient(700px 320px at 8% 0%, rgba(34,199,184,.10), transparent 55%);
+    pointer-events:none}
+  .marks{display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-bottom:26px; position:relative; z-index:1}
+  .mark{font-weight:800; letter-spacing:.04em}
+  .mark.rj{color:var(--gold); font-size:20px; letter-spacing:.22em; text-transform:uppercase}
+  .mark.fy{color:#fff; font-size:22px}
+  .mark .dot{color:var(--accent)}
+  .x{color:var(--muted); font-size:18px}
+  .hero h1{font-size:clamp(34px,5.6vw,62px); font-weight:800; letter-spacing:-.02em; position:relative; z-index:1}
+  .hero h1 .grad{background:linear-gradient(90deg,#fff, #9fc1ff 60%, var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .hero p.lede{max-width:760px; margin:22px 0 0; font-size:clamp(16px,2vw,20px); color:var(--muted); position:relative; z-index:1}
+  .cta-row{display:flex; gap:12px; margin-top:32px; flex-wrap:wrap; position:relative; z-index:1}
+  .btn{display:inline-flex; align-items:center; gap:8px; padding:12px 18px; border-radius:12px; font-weight:700; font-size:14.5px; text-decoration:none; border:1px solid var(--line)}
+  .btn.primary{background:var(--accent); color:#04122e; border-color:transparent}
+  .btn.ghost{background:transparent; color:var(--ink)}
+
+  /* Stat strip */
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:8px}
+  .stat{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:22px}
+  .stat .n{font-size:clamp(24px,3.4vw,38px); font-weight:800; letter-spacing:-.02em}
+  .stat .n .u{color:var(--accent2)}
+  .stat .l{color:var(--muted); font-size:13.5px; margin-top:6px}
+
+  .sec-head{max-width:780px; margin-bottom:40px}
+  .sec-head h2{font-size:clamp(26px,3.6vw,40px); font-weight:800; letter-spacing:-.02em; margin-top:12px}
+  .sec-head p{color:var(--muted); margin-top:14px; font-size:16.5px}
+
+  .grid{display:grid; gap:18px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:24px}
+  .card h3{font-size:18px; font-weight:750; margin-bottom:8px}
+  .card.num{position:relative; padding-top:26px}
+  .card .idx{font-size:12px; font-weight:800; color:var(--accent); letter-spacing:.12em}
+  .card p{color:var(--muted); font-size:14.6px; margin:8px 0 0}
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+  .tag{font-size:12px; color:#cfe0ff; background:rgba(110,168,254,.12); border:1px solid rgba(110,168,254,.25); padding:4px 9px; border-radius:999px}
+
+  /* Quotes */
+  .quote{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line); border-radius:var(--radius); padding:26px; display:flex; flex-direction:column}
+  .quote blockquote{margin:0; font-size:16.5px; color:#e7eefc}
+  .quote .who{display:flex; align-items:center; gap:12px; margin-top:18px; padding-top:16px; border-top:1px solid var(--line)}
+  .avatar{width:42px; height:42px; border-radius:50%; flex:none; display:grid; place-items:center; font-weight:800; color:#04122e; background:linear-gradient(135deg,var(--accent),var(--accent2)); font-size:14px}
+  .who .nm{font-weight:750; font-size:14.5px}
+  .who .rl{color:var(--muted); font-size:12.6px}
+  .src{margin-top:12px; font-size:12px}
+  .src a{color:var(--accent); text-decoration:none}
+
+  .callout{background:linear-gradient(90deg, rgba(34,199,184,.10), rgba(110,168,254,.08)); border:1px solid rgba(110,168,254,.25); border-radius:var(--radius); padding:22px 24px; margin-top:22px}
+  .callout b{color:#fff}
+
+  .models{display:flex; flex-wrap:wrap; gap:10px; margin-top:6px}
+  .chip{font-size:13px; font-weight:700; padding:8px 13px; border-radius:10px; background:var(--panel2); border:1px solid var(--line)}
+  .router{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:22px}
+
+  .deploy{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  .deploy .card h3 .badge{font-size:11px; font-weight:800; color:#04122e; background:var(--accent2); padding:3px 8px; border-radius:999px; margin-left:8px; vertical-align:middle}
+  .certs{display:flex; gap:10px; flex-wrap:wrap; margin-top:20px}
+  .cert{font-size:12.5px; font-weight:700; letter-spacing:.04em; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:var(--panel)}
+
+  footer{padding:54px 0; border-top:1px solid var(--line); color:var(--muted); font-size:13.5px}
+  footer .marks{margin-bottom:14px}
+  .foot-row{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+
+  @media (max-width:880px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .g2,.g3,.router,.deploy{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+  <!-- NEXT MEETING BANNER -->
+  <div class="banner">
+    <div class="wrap">
+      <span class="pill">Next meeting</span>
+      <span class="txt">Onsite at <b>Raymond James HQ, St Petersburg</b> &middot; <b>Thursday 18th, 9AM</b> with <b>Matan Grinberg (CEO, Factory)</b></span>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="marks">
+        <span class="mark rj">Raymond James</span>
+        <span class="x">&times;</span>
+        <span class="mark fy">Factory<span class="dot">.ai</span></span>
+      </div>
+      <h1>Raymond James <span class="grad">and Factory.ai</span></h1>
+      <p class="lede">Industrializing autonomous software engineering in regulated finance. An account view of Raymond James's AI and technology strategy, the voices driving it, and how Factory's agent-native platform, model router, and air-gapped controls map to it.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#initiatives">Explore the brief</a>
+        <a class="btn ghost" href="https://factory.ai/industries/financial-services" target="_blank" rel="noopener">Factory for Financial Services</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <section style="padding-top:40px">
+    <div class="wrap">
+      <div class="eyebrow">Raymond James &middot; by the numbers</div>
+      <div class="stats" style="margin-top:20px">
+        <div class="stat"><div class="n">$1.1<span class="u">B</span></div><div class="l">Annual technology investment</div></div>
+        <div class="stat"><div class="n">~3.2<span class="u">M</span></div><div class="l">Lines of code/month written by AI under developer oversight</div></div>
+        <div class="stat"><div class="n">10,000<span class="u">+</span></div><div class="l">Regular users of conversational AI</div></div>
+        <div class="stat"><div class="n">$1.77<span class="u">T</span></div><div class="l">Total client assets (NYSE: RJF)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RJ AI & TECH INITIATIVES -->
+  <section id="initiatives">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Deep research</div>
+        <h2>Raymond James's AI &amp; technology initiatives</h2>
+        <p>Building on a service-focused, long-term AI strategy, Raymond James is moving from assistants toward agents across both its advisor experience and its software development lifecycle.</p>
+      </div>
+      <div class="grid g3">
+        <div class="card num"><div class="idx">01</div><h3>Rai — proprietary AI operations agent</h3><p>Launched Jan 2026. A generative-AI question-and-answer agent spanning firm systems and policies, with full human-in-the-loop oversight, rolling out enterprise-wide in phases.</p></div>
+        <div class="card num"><div class="idx">02</div><h3>AI across the SDLC</h3><p>~3.2M lines of code per month are now generated by AI under developer oversight. Leaders are building best practices and tooling for AI "throughout the SDLC, not just coding."</p></div>
+        <div class="card num"><div class="idx">03</div><h3>"Level Up" engineering culture</h3><p>An internal AI Showcase (800+ attendees) of tools built by RJ engineers to accelerate delivery, with a measurable jump in GitHub Copilot usage afterward.</p></div>
+        <div class="card num"><div class="idx">04</div><h3>Client 360 &amp; advisor AI</h3><p>New Client 360 portal, RJ CRM AI note assistant, Zoom AI meeting summaries, and Generative AI Search across internal knowledge bases.</p></div>
+        <div class="card num"><div class="idx">05</div><h3>RJ AI Academy</h3><p>A Tech Savvy education program for AI prompting, agent productivity, and Microsoft 365 integration, expanding confident AI use across the firm.</p></div>
+        <div class="card num"><div class="idx">06</div><h3>Enterprise AI stack today</h3><p>Secure access to ChatGPT Enterprise, Microsoft Copilot, and GitHub Copilot, with a measured, tested, human-in-the-loop approach to generative AI.</p></div>
+      </div>
+      <div class="callout">
+        <b>Where this maps to Factory.</b> Raymond James is already scaling AI-written code and exploring agentic AI. Factory extends that from assistant-style autocomplete to governed, agent-native execution across the full lifecycle, in the firm's own secure environment.
+      </div>
+    </div>
+  </section>
+
+  <!-- VOICES / QUOTES -->
+  <section id="voices">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">In their words</div>
+        <h2>Voices from Raymond James</h2>
+        <p>Executives and engineering leaders on the firm's AI direction.</p>
+      </div>
+      <div class="grid g2">
+
+        <div class="quote">
+          <blockquote>"Rai reflects our strategy of applying artificial intelligence to enhanced service models and secure, scalable applications... while steadfastly preserving the personal relationships that remain at the core of our business."</blockquote>
+          <div class="who"><div class="avatar">PS</div><div><div class="nm">Paul Shoukry</div><div class="rl">Chair &amp; CEO, Raymond James Financial</div></div></div>
+          <div class="src"><a href="https://www.raymondjames.com/news-and-media/press-releases/2026/01/27/raymond-james-launches-proprietary-digital-ai-agent-to-bolster-operational-excellence" target="_blank" rel="noopener">Source: RJ press release, Jan 27, 2026 →</a></div>
+        </div>
+
+        <div class="quote">
+          <blockquote>"Approximately 3.2 million lines of code are being created by AI every month under our developers' oversight... more than 10,000 regular users of conversational AI."</blockquote>
+          <div class="who"><div class="avatar">SF</div><div><div class="nm">Stuart Feld</div><div class="rl">Chief AI Officer, Raymond James</div></div></div>
+          <div class="src"><a href="https://www.raymondjames.com/news-and-media/press-releases/2026/01/27/raymond-james-launches-proprietary-digital-ai-agent-to-bolster-operational-excellence" target="_blank" rel="noopener">Source: RJ press release, Jan 27, 2026 →</a></div>
+        </div>
+
+        <div class="quote">
+          <blockquote>"Today, AI is an assistant. Tomorrow, it will be an agent... we're exploring agentic AI, tools that don't just advise but act. Real use cases are already transforming the SDLC."</blockquote>
+          <div class="who"><div class="avatar">SF</div><div><div class="nm">Stuart Feld</div><div class="rl">Chief AI Officer, Raymond James</div></div></div>
+          <div class="src"><a href="https://www.linkedin.com/pulse/leveling-up-ai-how-raymond-james-accelerates-innovation-stuart-feld-sdyxe/" target="_blank" rel="noopener">Source: "Leveling up with AI", LinkedIn →</a></div>
+        </div>
+
+        <div class="quote">
+          <blockquote>"These enhancements are about putting practical innovation in the hands of advisors... helping advisors work more efficiently and deliver even more personalized service."</blockquote>
+          <div class="who"><div class="avatar">AZ</div><div><div class="nm">Andy Zolper</div><div class="rl">Chief Information Officer, Raymond James</div></div></div>
+          <div class="src"><a href="https://pulse2.com/raymond-james-unveils-new-ai-capabilities-and-technology-enhancements-to-elevate-advisor-and-client-experience" target="_blank" rel="noopener">Source: Elevate conference, May 2026 →</a></div>
+        </div>
+
+        <div class="quote">
+          <blockquote>"Developing best practices and tooling for leveraging AI throughout the SDLC (not just coding)... rolling out Backstage and 'golden paths' to accelerate development across the enterprise."</blockquote>
+          <div class="who"><div class="avatar">MS</div><div><div class="nm">Manish Sharma</div><div class="rl">VP, Enterprise Architecture, Raymond James</div></div></div>
+          <div class="src"><a href="https://www.linkedin.com/in/msharma06/" target="_blank" rel="noopener">Source: LinkedIn profile →</a></div>
+        </div>
+
+        <div class="quote">
+          <blockquote>Named "to guide the evolution of technology architecture across the firm's platforms... modern platform design, including AI and advanced analytics."</blockquote>
+          <div class="who"><div class="avatar">SF</div><div><div class="nm">Seth Ford</div><div class="rl">SVP &amp; Chief Architect, Raymond James</div></div></div>
+          <div class="src"><a href="https://x.com/RaymondJames/status/2063992326444245345" target="_blank" rel="noopener">Source: Raymond James announcement →</a></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FACTORY FS VALUE PILLARS -->
+  <section id="factory">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Factory for Financial Services</div>
+        <h2>Enterprise controls built for institutional requirements</h2>
+        <p>Factory Droids accelerate software development across the institution, from core banking platforms to client-facing applications, with the controls risk and compliance teams require.</p>
+      </div>
+      <div class="grid g2">
+        <div class="card num"><div class="idx">01</div><h3>Controls &amp; deployment</h3><p>SaaS, VPC, hybrid, or near-air-gapped. BYOK to Bedrock, Vertex, Azure, or an internal gateway. RBAC, complete audit, and autonomy enforcement built in.</p>
+          <div class="tags"><span class="tag">OpenTelemetry audit</span><span class="tag">SIEM routing</span><span class="tag">SSO / SCIM</span></div></div>
+        <div class="card num"><div class="idx">02</div><h3>Governance that scales</h3><p>Org-level policy applied across every division: role-based access, command allow/deny lists, model governance, and change-management hooks before Droids touch protected branches.</p></div>
+        <div class="card num"><div class="idx">03</div><h3>Legacy modernization</h3><p>Factory maps the estate before it changes it: lineage, dependencies and English specs across SAS, Teradata, Informatica and mainframe code, then autonomous Missions with checkpoints and audit.</p>
+          <div class="tags"><span class="tag">COBOL → Java</span><span class="tag">95-98% test-pass</span></div></div>
+        <div class="card num"><div class="idx">04</div><h3>ROI &amp; adoption</h3><p>Move beyond 15-30% copilot adoption. Outcomes wired to DORA and delivered work, producing a CFO-defensible line item for next year's AI budget.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODEL ROUTER -->
+  <section id="router">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Model flexibility &middot; Factory Router</div>
+        <h2>Model-agnostic by design, with an intelligent router</h2>
+        <p>Model outages shouldn't shut down an engineering org. Factory runs any model and routes each Droid session to the one that fits the work, with provider failover and enterprise controls.</p>
+      </div>
+      <div class="models">
+        <span class="chip">Claude</span><span class="chip">GPT</span><span class="chip">Gemini</span><span class="chip">Kimi</span><span class="chip">GPT-OSS</span><span class="chip">GLM</span><span class="chip">+ any LLM via OpenAI / Anthropic / custom endpoints</span>
+      </div>
+      <div class="router">
+        <div class="card"><h3>20-25% lower token spend</h3><p>Factory Router automatically selects the right model per task while holding frontier performance: 99% of Claude Opus pass rate at 20% lower cost on Terminal-Bench 2; 96% at 25% lower on Legacy-Bench.</p></div>
+        <div class="card"><h3>99.9%+ request reliability</h3><p>Routes across models, providers and capacity sources. Provider failover keeps sessions running when an endpoint degrades, with dedicated throughput reserved for critical Droid work.</p></div>
+        <div class="card"><h3>Enterprise routing control</h3><p>Admin routing guidance and standard model policy shape automatic selection to your workflows. US-hosted open-source models available for cost-controlled or sensitive work.</p></div>
+      </div>
+      <div class="src" style="margin-top:14px"><a href="https://factory.ai/news/factory-router" target="_blank" rel="noopener">Source: Factory Router, June 2026 →</a></div>
+    </div>
+  </section>
+
+  <!-- SECURITY / AIRGAP -->
+  <section id="security">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Recent updates &middot; security &amp; deployment</div>
+        <h2>From cloud to fully air-gapped, you choose the boundary</h2>
+        <p>Data boundaries are determined by the models, gateways and deployment pattern you choose, and Droid is configurable to respect them. Factory is a filesystem-native agent: it never uploads or indexes a remote copy of your codebase.</p>
+      </div>
+      <div class="deploy">
+        <div class="card"><h3>Cloud-managed</h3><p>Droid runs on laptops and CI, talking to Factory's cloud for orchestration. LLM requests go to your chosen providers or gateways with zero-retention enterprise endpoints.</p></div>
+        <div class="card"><h3>Hybrid</h3><p>Droid runs entirely inside your infrastructure. LLM and telemetry traffic terminate in your network; Factory cloud sees only minimal metadata if you enable it.</p></div>
+        <div class="card"><h3>Fully air-gapped <span class="badge">Isolated</span></h3><p>Droid, models, and collectors all live inside an isolated network. No runtime dependency on Factory cloud, and no traffic leaves the environment.</p></div>
+      </div>
+      <div class="callout">
+        <b>For high-security FS estates:</b> direct enterprise endpoints (Azure OpenAI, AWS Bedrock, Google Vertex, OpenAI, Anthropic, Gemini) with zero data retention, or on-prem / self-hosted models served via HTTP/gRPC gateways. OTEL telemetry to your own collectors, with org-level DLP, redaction, and autonomy controls.
+      </div>
+      <div class="certs">
+        <span class="cert">SOC 2 Type II</span>
+        <span class="cert">ISO 27001</span>
+        <span class="cert">ISO 42001</span>
+        <span class="cert">RBAC &amp; audit</span>
+        <span class="cert">Zero data retention (BYOK)</span>
+      </div>
+      <div class="src" style="margin-top:14px"><a href="https://docs.factory.ai/enterprise/privacy-and-data-flows" target="_blank" rel="noopener">Source: Factory privacy &amp; data flows →</a> &middot; <a href="https://trust.factory.ai/" target="_blank" rel="noopener">Trust Center →</a></div>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <section id="proof">
+    <div class="wrap">
+      <div class="eyebrow">Proof</div>
+      <div class="stats" style="margin-top:20px">
+        <div class="stat"><div class="n">10</div><div class="l">of the world's largest financial institutions run Factory today</div></div>
+        <div class="stat"><div class="n">14<span class="u">d</span></div><div class="l">Longest continuous autonomous mission</div></div>
+        <div class="stat"><div class="n">98<span class="u">%</span></div><div class="l">Test-pass rate on COBOL → Java migration evals</div></div>
+        <div class="stat"><div class="n">1.84<span class="u">&times;</span></div><div class="l">Close-rate lift when model agnosticism is a buying criterion</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="marks">
+        <span class="mark rj">Raymond James</span>
+        <span class="x">&times;</span>
+        <span class="mark fy" style="font-size:18px">Factory<span class="dot">.ai</span></span>
+      </div>
+      <div class="foot-row">
+        <div>Raymond James and Factory.ai &middot; Confidential account brief prepared for partnership discussion.</div>
+        <div>Next meeting: Onsite at Raymond James HQ, St Petersburg &middot; Thursday 18th, 9AM &middot; Matan Grinberg (CEO, Factory)</div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
